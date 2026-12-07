@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E3A5F"><title>Conecta Empleo</title>
+<link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<div class="app">
+<header class="top"><button id="menuButton" class="icon-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><img src="img/menu.png" alt=""></button><a class="brand" href="#estudiantes">Conecta Empleo</a><button class="icon-btn" id="profileButton" aria-label="Ver perfil de demostración"><img src="img/perfil.png" alt=""></button></header>
+<nav id="menu" class="menu" aria-label="Segmentos" hidden><a href="#estudiantes">Estudiantes universitarios</a><a href="#profesionales">Profesionales con experiencia</a><a href="#transicion">Cambio de sector laboral</a></nav>
+<main id="contenido" tabindex="-1">
+<section id="estudiantes" class="screen" aria-labelledby="title1">
+<div class="hero"><div><span class="eyebrow">ESTUDIANTES UNIVERSITARIOS</span><h1 id="title1">Encuentra tu próxima oportunidad</h1><p>Prácticas y empleos para impulsar tu carrera.</p></div><div class="hero-icon" aria-hidden="true"><img src="img/hero-maletin.png" alt=""></div></div>
+<form id="studentSearch" class="search"><label class="sr" for="query">Buscar empleos o prácticas</label><input id="query" placeholder="Buscar empleos o prácticas" type="search"><button type="submit" aria-label="Buscar"><img src="img/buscar.png" alt=""></button></form>
+<div class="categories" aria-label="Categorías"><button data-category="Empleo"><img src="img/empleos.png" alt="" aria-hidden="true" class="cat-icon">Empleos</button><button data-category="Práctica"><img src="img/practicas.png" alt="" aria-hidden="true" class="cat-icon">Prácticas</button><button data-category="Cursos"><img src="img/cursos.png" alt="" aria-hidden="true" class="cat-icon">Cursos</button><button data-category="Mentorías"><img src="img/mentorias.png" alt="" aria-hidden="true" class="cat-icon">Mentorías</button></div>
+<div class="filters"><label>Carrera<select id="career"><option value="">Todas</option><option>Sistemas</option><option>Administración</option></select></label><label>Experiencia<select id="studentExp"><option value="">Todas</option><option>Sin experiencia</option><option>Hasta 1 año</option></select></label></div>
+<div class="section-heading"><h2>Recomendadas para ti</h2><button class="text-btn" id="resetStudent">Limpiar filtros</button></div>
+<div id="studentResults" class="stack"></div>
+<div class="panel ai-panel" id="studentAI" hidden><div class="section-heading"><h2><img src="img/ia.png" alt="" aria-hidden="true" class="inline-icon"> Verificación de requisitos</h2><span class="tag">IA simulada</span></div><p id="checkTitle"></p><p class="muted">Perfil de ejemplo editable. No se envían datos reales.</p><form id="checkForm"><label>Carrera<select id="checkCareer"><option>Sistemas</option><option>Administración</option></select></label><label class="check"><input type="checkbox" id="checkSkill" checked> Cuento con conocimientos básicos de Excel</label><button class="primary" type="submit">Analizar compatibilidad</button></form><div id="checkResult" role="status" class="result" hidden></div><div class="actions"><button id="applyStudent" class="primary" disabled>Postular</button><button id="closeStudentAI" class="secondary">Cancelar</button></div></div>
+<div class="panel"><h2>Mis postulaciones</h2><p class="muted">Consulta el estado de cada envío.</p><div id="applications"></div></div>
+</section>
+<section id="profesionales" class="screen" aria-labelledby="title2" hidden>
+<div class="section-heading"><a class="text-btn" href="#estudiantes"><img src="img/volver.png" alt="" aria-hidden="true" class="inline-icon-sm"> Volver</a><span class="eyebrow">PROFESIONALES</span></div><h1 id="title2">Detalle de oportunidad</h1>
+<div class="panel" id="proDetail"></div>
+<div class="panel"><h2>Encuentra mejores ofertas</h2><div class="filters"><label>Salario mínimo<select id="salary"><option value="0">Cualquiera</option><option value="3000">S/ 3,000</option><option value="4500">S/ 4,500</option></select></label><label>Modalidad<select id="mode"><option value="">Todas</option><option>Remoto</option><option>Híbrido</option><option>Presencial</option></select></label><label>Ubicación<select id="location"><option value="">Todas</option><option>Lima</option><option>Arequipa</option></select></label><label>Experiencia<select id="experience"><option value="">Todas</option><option>2 años</option><option>3 años</option></select></label></div><button class="text-btn" id="resetPro">Limpiar filtros</button></div>
+<div class="section-heading"><h2>Ofertas disponibles</h2><span id="proCount" class="muted" aria-live="polite"></span></div><div id="proResults" class="stack"></div>
+<div class="panel ai-panel"><div class="section-heading"><h2><img src="img/ia.png" alt="" aria-hidden="true" class="inline-icon"> Comparador de ofertas</h2><span class="tag">IA simulada</span></div><p>Selecciona dos ofertas y el criterio que más te importa.</p><label>Prioridad<select id="priority"><option value="salary">Remuneración</option><option value="mode">Modalidad remota</option><option value="growth">Crecimiento profesional</option></select></label><button id="compareBtn" class="primary">Comparar con IA</button><div id="comparison" class="result" role="status" hidden></div></div>
+<div class="panel"><h2>Ofertas guardadas</h2><p class="muted">Configura recordatorios locales para las fechas límite.</p><div id="savedResults"></div></div>
+</section>
+<section id="transicion" class="screen" aria-labelledby="title3" hidden>
+<span class="eyebrow">CAMBIO DE SECTOR LABORAL</span><h1 id="title3">Desarrolla tus competencias</h1><p>Recomendaciones para tu crecimiento profesional.</p>
+<div class="panel ai-panel"><div class="section-heading"><h2><img src="img/ia.png" alt="" aria-hidden="true" class="inline-icon"> Ruta recomendada por IA</h2><span class="tag">Simulada</span></div><p id="routeName" class="route-name"></p><p id="routeReason"></p><button id="prefsToggle" class="secondary" aria-expanded="false" aria-controls="prefs">Modificar preferencias</button><form id="prefs" hidden><label>Sector de interés<select id="sector"><option>Análisis de Datos</option><option>Desarrollo Web</option><option>Gestión de Proyectos</option></select></label><label class="check"><input id="personalize" type="checkbox" checked> Activar personalización</label><label class="check"><input id="prefSkill" type="checkbox" checked> Tengo experiencia con herramientas digitales</label><button class="primary" type="submit">Actualizar preferencias</button></form><button id="dismissRoute" class="text-btn">Descartar sugerencia</button><p id="routeFeedback" role="status" class="muted"></p></div>
+<div class="panel"><h2>Habilidades a fortalecer</h2><p class="muted">Niveles estimados de ejemplo, no una evaluación real.</p><div id="skills"></div><button id="analyzeSkills" class="primary">Analizar competencias</button><p id="skillsFeedback" role="status"></p></div>
+<button id="courseToggle" class="secondary wide" aria-expanded="false" aria-controls="coursePanel"><img src="img/cursos.png" alt="" aria-hidden="true" class="inline-icon"> Ver cursos y certificaciones</button><div id="coursePanel" class="panel" hidden><h2>Capacitaciones</h2><div id="courses" class="stack"></div></div>
+<div class="panel"><h2>Explorar sectores manualmente</h2><p class="muted">Tú decides qué camino seguir, sin depender de la IA.</p><div class="actions wrap"><button class="secondary sector-btn" data-sector="Análisis de Datos">Datos</button><button class="secondary sector-btn" data-sector="Desarrollo Web">Web</button><button class="secondary sector-btn" data-sector="Gestión de Proyectos">Proyectos</button></div></div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Navegación principal"><a href="#estudiantes" data-page="estudiantes"><img src="img/estudiantes.png" alt="" aria-hidden="true" class="nav-icon">Estudiantes</a><a href="#profesionales" data-page="profesionales"><img src="img/profesionales.png" alt="" aria-hidden="true" class="nav-icon">Profesionales</a><a href="#transicion" data-page="transicion"><img src="img/sector.png" alt="" aria-hidden="true" class="nav-icon">Cambiar sector</a></nav>
+</div>
+<dialog id="profileDialog"><h2>Perfil de demostración</h2><p>Este prototipo usa ofertas y datos ficticios. No recopila currículums, documentos ni información personal. Los guardados se conservan solo en este navegador.</p><button id="closeProfile" class="primary">Cerrar</button></dialog>
+<div id="notice" role="status" aria-live="polite" class="toast" hidden></div>
+</body></html>
